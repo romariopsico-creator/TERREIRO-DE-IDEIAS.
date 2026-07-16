@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso | Terreiro de Ideias</title>
+  <link rel="stylesheet" href="style/main.css?v=10.2">
+</head>
+<body class="course-page" id="topo">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span><strong>TERREIRO<br>DE IDEIAS</strong><span>Ambiente de aprendizagem</span></span>
+      </a>
+      <p class="course-welcome">Bem-vindo(a), <b id="topName">Participante</b></p>
+      <button class="logout-link" type="button" onclick="logoutParticipant()">Sair</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="course-cover" aria-label="Imagem de capa do curso Pontes de Cuidado no SUS"></section>
+
+    <section class="quickCards">
+      <a href="#modulos"><b>Módulos</b><p>Acesse a trilha formativa.</p></a>
+      <a href="#encontros"><b>Encontros</b><p>Informe a palavra-chave.</p></a>
+      <a href="#biblioteca"><b>Biblioteca</b><p>Materiais e referências.</p></a>
+      <a href="#testes"><b>Testes</b><p>Pré-teste e pós-teste juntos.</p></a>
+      <a href="#certificado"><b>Certificado</b><p>Finalize a formação.</p></a>
+    </section>
+
+    <section id="progresso" class="dashboard">
+      <div class="panel">
+        <p class="kicker">Participante</p>
+        <h2>Meu Progresso</h2>
+        <p>Acompanhe suas etapas formativas e avance pelo percurso do curso.</p>
+        <div class="progressWrap">
+          <div class="donut" id="donut">0%</div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="kicker">Validação</p>
+        <h2>Produto técnico</h2>
+        <p>As etapas concluídas geram evidências locais e podem ser enviadas ao Google Sheets quando configurado.</p>
+        <div class="miniStats" id="miniStats"></div>
+      </div>
+    </section>
+
+    <section id="modulos" class="section">
+      <p class="kicker">Percurso formativo</p>
+      <h2>Módulos do curso</h2>
+      <p class="muted">Clique em cada módulo para abrir descrição, materiais, atividade, quiz e conclusão.</p>
+      <div class="accordion" id="moduleAccordion"></div>
+    </section>
+
+    <section id="encontros" class="section">
+      <p class="kicker">Validação síncrona</p>
+      <h2>Encontros Online</h2>
+      <p>Após cada encontro, o facilitador informa a palavra-chave de presença.</p>
+      <div class="meetings" id="meetings"></div>
+    </section>
+
+    <section id="biblioteca" class="section">
+      <p class="kicker">Materiais</p>
+      <h2>Biblioteca</h2>
+      <div class="library">
+        <a href="docs/referencias.pdf" target="_blank" rel="noopener">Referências</a>
+        <a href="teste/pre-teste.pdf" target="_blank" rel="noopener">Pré-teste PDF</a>
+        <a href="teste/pos-teste.pdf" target="_blank" rel="noopener">Pós-teste PDF</a>
+        <a href="docs/dissertacao.pdf" target="_blank" rel="noopener">Dissertação</a>
+      </div>
+    </section>
+
+    <section id="testes" class="section">
+      <p class="kicker">Testes</p>
+      <h2>Pré-teste e pós-teste</h2>
+      <p>As duas etapas ficam reunidas aqui para facilitar o acompanhamento antes e depois do percurso formativo.</p>
+      <div class="test-actions">
+        <article class="test-card">
+          <h3>Pré-teste</h3>
+          <p>Registre suas percepções iniciais antes de avançar pelos módulos.</p>
+          <button onclick="openTest('pre')">Abrir pré-teste</button>
+        </article>
+        <article class="test-card">
+          <h3>Pós-teste</h3>
+          <p>Registre a aprendizagem consolidada depois da trilha formativa.</p>
+          <button onclick="openTest('post')">Abrir pós-teste</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificado" class="section">
+      <p class="kicker">Conclusão</p>
+      <h2>Certificado</h2>
+      <p>O certificado é liberado após conclusão dos módulos, quizzes, encontros, pré-teste, pós-teste, avaliação do curso e código final do facilitador.</p>
+      <button onclick="openEvaluation()">Avaliar curso</button>
+      <p id="evalStatus">Avaliação pendente</p>
+      <input id="finalCode" placeholder="Código final do facilitador">
+      <button onclick="generateCertificate()">Baixar certificado PNG</button>
+      <div id="certResult"></div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#topo" aria-label="Voltar ao início">↑</a>
+  <footer class="site-footer">© 2026 – Terreiro de Ideias • Pontes de Cuidado no SUS</footer>
+  <div class="modal" id="modal"><div class="modalBox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+  <canvas id="certificateCanvas" width="1600" height="1100" hidden></canvas>
+  <script src="script/config.js?v=10.2"></script>
+  <script src="script/data.js?v=10.2"></script>
+  <script src="script/app.js?v=10.5"></script>
+</body>
+</html>

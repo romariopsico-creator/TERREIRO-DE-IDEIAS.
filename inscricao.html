@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscrição | Terreiro de Ideias</title>
+  <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span><strong>TERREIRO<br>DE IDEIAS</strong><span>Pontes de Cuidado no SUS</span></span>
+      </a>
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="Abrir menu">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Início</a>
+        <a href="sobre-curso.html">Sobre o Curso</a>
+        <a href="autor.html">Sobre o Autor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="section">
+      <p class="kicker">Participação</p>
+      <h1>Inscrição</h1>
+      <p>Preencha seus dados para registro da turma e emissão do certificado. Este site não possui autenticação ou área do aluno; quando a integração estiver configurada, os dados serão enviados para a planilha do curso.</p>
+      <form class="form signup-form">
+        <input name="nome" placeholder="Nome completo" required>
+        <input name="cpf" placeholder="CPF">
+        <input name="email" placeholder="E-mail" type="email">
+        <input name="telefone" placeholder="Telefone">
+        <input name="cidade" placeholder="Cidade">
+        <input name="profissao" placeholder="Profissão">
+        <input name="instituicao" placeholder="Instituição">
+        <button>Enviar inscrição</button>
+      </form>
+      <p class="signupMsg"></p>
+      <div class="existing-signup">
+        <form class="form existing-signup-form">
+          <input name="email" placeholder="Digite o e-mail se j&aacute; possuir inscri&ccedil;&atilde;o" type="email" required>
+        </form>
+        <p class="existingSignupMsg"></p>
+      </div>
+    </section>
+    <section class="section next-after-signup" hidden>
+      <h2>Agora, vamos começar.</h2>
+      <a class="button" href="curso.html">Acessar o curso</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 – Terreiro de Ideias • Pontes de Cuidado no SUS</footer>
+
+  <script src="script/config.js"></script>
+  <script src="script/data.js"></script>
+  <script src="script/app.js"></script>
+</body>
+</html>

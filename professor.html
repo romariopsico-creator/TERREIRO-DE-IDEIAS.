@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professor | Terreiro de Ideias</title>
+  <link rel="stylesheet" href="style/main.css?v=10.4">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span><strong>TERREIRO<br>DE IDEIAS</strong><span>Painel do professor</span></span>
+      </a>
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="Abrir menu">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Início</a>
+        <a href="sobre-curso.html">Sobre o Curso</a>
+        <a href="autor.html">Sobre o Autor</a>
+        <a href="inscricao.html">Inscrição</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="section" id="teacherLoginBox">
+      <p class="kicker">Acesso restrito</p>
+      <h1>Painel do Professor</h1>
+      <p>Informe a senha do facilitador para acessar os dados registrados neste navegador.</p>
+      <div class="teacher-login-row">
+        <input id="teacherPagePass" type="password" placeholder="Senha">
+        <button type="button" onclick="teacherPageLogin()">Entrar</button>
+      </div>
+      <p id="teacherPageMsg"></p>
+    </section>
+
+    <section class="teacher-page" id="teacherPage" hidden>
+      <section class="section">
+        <p class="kicker">Resumo</p>
+        <h1>Painel de acompanhamento</h1>
+        <div class="teacherGrid" id="teacherPageStats"></div>
+      </section>
+
+      <section class="dashboard">
+        <div class="panel">
+          <p class="kicker">Gráfico</p>
+          <h2>Acessos e etapas registradas</h2>
+          <div class="teacherChart" id="teacherPageChart"></div>
+        </div>
+        <div class="panel">
+          <p class="kicker">Exportação</p>
+          <h2>Planilhas</h2>
+          <div class="teacher-actions">
+            <button type="button" onclick="exportCSV('inscricoes')">Exportar inscrições CSV</button>
+            <button type="button" onclick="exportCSV('progresso')">Exportar progresso CSV</button>
+            <button type="button" onclick="exportTeacherCSV('testes')">Exportar testes CSV</button>
+            <button type="button" onclick="exportTeacherCSV('avaliacoes')">Exportar avaliações CSV</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 – Terreiro de Ideias • Pontes de Cuidado no SUS</footer>
+
+  <script src="script/config.js?v=10.4"></script>
+  <script src="script/data.js?v=10.4"></script>
+  <script src="script/app.js?v=10.4"></script>
+</body>
+</html>
